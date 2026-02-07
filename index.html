@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Gamer Arena</title>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🎮 GAMER ARENA</h1>
+        {% if session.username %}
+            <p>Conectat ca: <strong>{{ session.username }}</strong></p>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        {% if not session.username %}
+            <div class="login-box">
+                <h2>Intră în Arena</h2>
+                <form action="/login" method="post">
+                    <input type="text" name="username" placeholder="Alege un nume de gamer..." required>
+                    <button type="submit" class="btn-play">START</button>
+                </form>
+            </div>
+        {% else %}
+            <h2>Alege un Joc</h2>
+            <div class="card-grid">
+                {% for joc in jocuri %}
+                <a href="/play/{{ joc.id }}" class="card">
+                    <h3>{{ joc.nume }}</h3>
+                    <span>Joacă acum →</span>
+                </a>
+                {% endfor %}
+            </div>
+
+            <hr style="margin: 40px 0; border: 0.5px solid #334155;">
+
+            <h2>🏆 Top Scoruri </h2>
+            <div class="leaderboard">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loc</th>
+                            <th>Jucător</th>
+                            <th>Joc</th>
+                            <th>Scor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+    {% for s in clasament %}
+    <tr>
+        <td style="font-weight: bold;">
+            {% if loop.index == 1 %}
+                <span style="color: #ffd700;">🥇 1</span>
+            {% elif loop.index == 2 %}
+                <span style="color: #c0c0c0;">🥈 2</span>
+            {% elif loop.index == 3 %}
+                <span style="color: #cd7f32;">🥉 3</span>
+            {% else %}
+                {{ loop.index }}
+            {% endif %}
+        </td>
+        <td>{{ s.username }}</td>
+        <td style="text-transform: capitalize; color: #94a3b8;">{{ s.game }}</td>
+        <td class="score-gold" style="font-size: 1.2em;">{{ s.top_score }}</td>
+    </tr>
+    {% endfor %}
+</tbody>
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

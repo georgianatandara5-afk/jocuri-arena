@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Gamer Arena - Sesiune de Joc</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" style="color: #00f2ff; text-decoration: none; font-weight: bold;">⬅ ÎNAPOI LA MENIU</a>
+        <div id="gameInfo">
+            SCOR CURENT: <span id="score" style="color: #22c55e;">0</span>
+        </div>
+    </div>
+
+    <div class="container" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh;">
+        
+        <canvas id="gameCanvas" width="400" height="400" style="border: 2px solid #334155; border-radius: 8px; background: #000;"></canvas>
+
+        <p style="margin-top: 20px; color: #94a3b8; font-style: italic; max-width: 400px; text-align: center;">
+            {{ instr }}
+        </p>
+
+        <div id="gameOverScreen" style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(10, 10, 15, 0.95); padding:40px; border:3px solid #00f2ff; border-radius:20px; text-align:center; z-index:1000; box-shadow: 0 0 50px rgba(0, 242, 255, 0.3);">
+            <h2 style="color:#ff0055; margin-bottom:10px; font-size:32px; text-shadow: 0 0 10px #ff0055;">GAME OVER</h2>
+            <p style="font-size:22px; color:white; margin-bottom:25px;">Scorul tău final: <span id="finalScore" style="color:#22c55e; font-weight:bold;">0</span></p>
+            
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <button onclick="restartGame()" style="background:#22c55e; color:white; border:none; padding:15px 25px; cursor:pointer; font-size:16px; font-weight:bold; border-radius:8px; transition: 0.3s;" onmouseover="this.style.background='#16a34a'" onmouseout="this.style.background='#22c55e'">
+                    REÎNCEPE
+                </button>
+                
+                <button onclick="sendData()" style="background:#3b82f6; color:white; border:none; padding:15px 25px; cursor:pointer; font-size:16px; font-weight:bold; border-radius:8px; transition: 0.3s;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">
+                    SALVEAZĂ & IEȘI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const gameId = "{{ game_id }}";
+        let currentScore = 0;
+
+        // Această funcție este apelată din fișierele .js când pierzi
+        function showGameOver(score) {
+            currentScore = score;
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('gameOverScreen').style.display = 'block';
+        }
+
+        // Resetează jocul fără să salveze
+        function restartGame() {
+            location.reload();
+        }
+
+        // Trimite scorul la baza de date și pleacă la index
+        function sendData() {
+            fetch('/save_score', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({game: gameId, score: currentScore})
+            }).then(() => {
+                window.location.href = '/';
+            }).catch(err => {
+                console.error("Eroare la salvare:", err);
+                window.location.href = '/';
+            });
+        }
+    </script>
+
+    <script src="/static/{{ game_id }}.js"></script>
+</body>
+</html>

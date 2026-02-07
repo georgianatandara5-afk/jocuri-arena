@@ -1,0 +1,26 @@
+body { background: #0b0e14; color: #00f2ff; font-family: sans-serif; text-align: center; margin: 0; }
+.navbar { background: #161b22; padding: 20px; border-bottom: 2px solid #00f2ff; }
+.container { padding: 30px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 20px 0; }
+.card { background: #1c2128; padding: 20px; border-radius: 10px; border: 1px solid #30363d; text-decoration: none; color: white; transition: 0.3s; }
+.card:hover { border-color: #00f2ff; transform: scale(1.05); }
+canvas { background: #000; border: 2px solid #00f2ff; border-radius: 8px; cursor: crosshair; }
+table { width: 100%; max-width: 500px; margin: auto; border-collapse: collapse; background: #161b22; }
+th, td { padding: 10px; border-bottom: 1px solid #30363d; }
+input { padding: 10px; border-radius: 5px; border: none; }
+button { padding: 10px 20px; background: #00f2ff; border: none; cursor: pointer; font-weight: bold; }
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px #00f2ff; }
+    50% { box-shadow: 0 0 20px #00f2ff; }
+    100% { box-shadow: 0 0 5px #00f2ff; }
+}
+
+.card:hover {
+    animation: pulse-glow 1.5s infinite;
+    border-color: #fff;
+}
+
+canvas {
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+    transition: transform 0.1s ease-out; /* Pentru screen shake */
+}
